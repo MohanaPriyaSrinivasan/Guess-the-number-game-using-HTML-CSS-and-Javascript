@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="game-page">
+  <div class="game-box">
+    <h1>Guess the Number!</h1>
+    <p>I'm thinking of a number between 1 and 100</p>
+    <p id="lives">Lives: 10</p>
+    
+    <input type="number" id="guessInput" placeholder="Enter your guess" min="1" max="100">
+    <button id="guessBtn">Submit</button>
+    
+    <p id="message"></p>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const MIN = 1;
+      const MAX = 100;
+      let randomNumber = Math.floor(Math.random() * (MAX - MIN + 1)) + MIN;
+      let lives = 10;
+
+      const input = document.getElementById('guessInput');
+      const button = document.getElementById('guessBtn');
+      const message = document.getElementById('message');
+      const livesEl = document.getElementById('lives');
+
+      input.focus();
+
+      function checkGuess() {
+        const guess = parseInt(input.value);
+
+        if (isNaN(guess)) {
+          message.textContent = '⚠️ Please enter a number!';
+        } else if (guess < MIN || guess > MAX) {
+          message.textContent = `⚠️ Enter a number between ${MIN} and ${MAX}.`;
+        } else if (guess === randomNumber) {
+          window.location.href = 'win.html';
+          return;
+        } else {
+          lives--;
+          if (lives <= 0) {
+            window.location.href = 'lose.html';
+            return;
+          }
+          message.textContent = guess > randomNumber 
+            ? "🙃 Oooohhhh... It's too high! Lower your guess."
+            : "😅 Oooohhhh... It's too low! Raise your guess.";
+        }
+
+        livesEl.textContent = `Lives: ${lives}`;
+        input.value = '';
+        input.focus();
+      }
+      button.addEventListener('click', checkGuess);
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          checkGuess();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

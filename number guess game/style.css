@@ -1,0 +1,172 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  text-align: center;
+}
+
+.start-page {
+  background-image: url("starting.bg.jpeg");
+}
+
+.welcome-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 60px 40px 40px;
+  border-radius: 15px;
+  text-align: center;
+  width: 350px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+
+  margin-top: -40px;
+}
+
+.welcome-box h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+  color: #333;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: rgb(8, 8, 60);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #7a2a2a;
+  transform: scale(1.05);
+}
+
+.game-page {
+  background-image: url("game.bg.jpeg");
+  flex-direction: column;
+  color: rgb(240, 240, 249);
+  font-weight: bolder;
+  box-shadow: inset 2px 2px 5px black;
+}
+
+.game-box {
+  background: transparent;
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.game-box h1 {
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: rgb(8, 8, 60);
+  margin-bottom: 15px;
+}
+
+#guessInput {
+  padding: 12px;
+  width: 80%;
+  margin: 15px 0;
+  font-size: 18px;
+  border-radius: 12px;
+  outline: none;
+  text-align: center;
+  background-color: transparent;
+  color: black;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  box-shadow: inset 2px 2px 5px rgba(242, 239, 239, 0.5);
+}
+
+#guessInput::-webkit-outer-spin-button,
+#guessInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+#guessInput[type=number] {
+  color: #000;
+  font-weight: bold;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  color: black;
+  text-shadow: 1px 1px 2px #000;
+  font-weight: bold;
+}
+
+.win-page {
+  background-image: url("win.bg.jpeg");
+}
+
+.win-box {
+  background: transparent;
+  padding: 50px;
+  border-radius: 20px;
+  text-align: center;
+  width: 400px;
+}
+
+.win-box h1 {
+  font-size: 32px;
+  color: #ffcc00;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 3px #000;
+}
+
+.cute-msg {
+  font-size: 20px;
+  color: whitesmoke;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 2px #000;
+  font-weight: bolder;
+}
+
+.win-box button {
+  background-color: #9a3737;
+}
+
+.lose-page {
+  background-image: url("lose.bg.jpeg");
+}
+
+.lose-box {
+  background: transparent;
+  padding: 50px;
+  border-radius: 20px;
+  text-align: center;
+  width: 400px;
+}
+
+.lose-box h1 {
+  font-size: 32px;
+  color: #66a3ff;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 3px #000;
+}
+
+.lose-box .cute-msg {
+  font-size: 20px;
+  color: whitesmoke;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 2px #000;
+  font-weight: bolder;
+}
+
+.lose-box button {
+  background-color: #9a3737;
+}
+
